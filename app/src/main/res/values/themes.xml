@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Cursorchik" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+
+    <style name="Theme.Cursorchik.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">?android:colorBackground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/animated_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.Cursorchik</item>
+
+    </style>
+</resources>
