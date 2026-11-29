@@ -4,7 +4,10 @@ Cursorchik adds a cursor to Android for one-handed use. Swipe inward from an
 edge trigger to move the cursor, then release to tap. It also supports long
 presses, drag and drop, multi-tap sessions, and customizable quick actions.
 
-<img src="production/en/interface-grain-preview-v2.png" alt="Cursorchik home screen" width="280">
+[Download the signed APK](https://github.com/nihelametra/Cursorchik-app/releases)
+
+<img src="production/en/hero_1_grain_icons.png" alt="A thumb stretching to reach an icon" width="280">
+<img src="production/en/hero_2_grain_clean.png" alt="Cursorchik reaching the icon with a cursor" width="280">
 
 ## Build and install
 
