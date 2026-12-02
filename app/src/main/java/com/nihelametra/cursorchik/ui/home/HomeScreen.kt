@@ -151,7 +151,7 @@ internal fun HomeScreen() {
                             targetState = text,
                         )
                         { text ->
-                            ButtonIconLabel(text) {
+                            ButtonIconLabel(text, iconTint = serviceButtonColors.containerColor) {
                                 when (text) {
                                     stringResource(R.string.go_to_accessibility_settings) ->
                                         Icon(
