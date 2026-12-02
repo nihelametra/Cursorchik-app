@@ -16,8 +16,8 @@ android {
         applicationId = "com.nihelametra.cursorchik"
         minSdk = 30
         targetSdk = 37
-        versionCode = 44
-        versionName = "1.12.1"
+        versionCode = 45
+        versionName = "1.12.2"
         setProperty("archivesBaseName", applicationId + "_v" + versionName)
     }
 
