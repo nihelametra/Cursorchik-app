@@ -360,14 +360,14 @@ class Cursorchik : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val type = event?.eventType ?: return
 
-        if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        // The keyboard can open or close without an application window state change.
+        if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && type != AccessibilityEvent.TYPE_WINDOWS_CHANGED) return
 
-        val eventPackage = event.packageName?.toString() ?: return
         val activeAppPackage = windows
             .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
             .find { it.isFocused || it.isActive }
             ?.root?.packageName?.toString()
-            ?: eventPackage
+            ?: event.packageName?.toString()
 
         if (ServiceSignals.serviceEnabled.value) {
             updateTriggerVisibility(activeAppPackage)
