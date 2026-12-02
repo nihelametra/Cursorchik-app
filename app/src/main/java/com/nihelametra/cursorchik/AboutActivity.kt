@@ -1,8 +1,10 @@
 package com.nihelametra.cursorchik
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
@@ -41,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.nihelametra.cursorchik.platform.openDeveloperEmailDraft
 import com.nihelametra.cursorchik.ui.components.AdaptiveSideLayout
 import com.nihelametra.cursorchik.ui.components.AppScaffold
@@ -254,6 +258,24 @@ class AboutActivity : ComponentActivity() {
                                     .fillMaxWidth()
                                     .padding(vertical = 1.dp)
                                     .height(80.dp),
+                                shape = getCardShape(CardPosition.Middle),
+                                onClick = ::openSourceCode,
+                            ) {
+                                ButtonIconLabel(stringResource(R.string.source_code)) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Code,
+                                        contentDescription = null,
+                                    )
+                                }
+                            }
+
+                            FilledTonalButton(
+                                colors = surfaceButtonColors,
+                                modifier = Modifier
+                                    .widthIn(max = 400.dp)
+                                    .fillMaxWidth()
+                                    .padding(vertical = 1.dp)
+                                    .height(80.dp),
                                 shape = getCardShape(CardPosition.Bottom),
                                 onClick = {
                                     context.startActivity(
@@ -276,6 +298,15 @@ class AboutActivity : ComponentActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private fun openSourceCode() {
+        val repositoryUri = "https://github.com/nihelametra/Cursorchik-app".toUri()
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, repositoryUri))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_app_can_open_link, Toast.LENGTH_SHORT).show()
         }
     }
 

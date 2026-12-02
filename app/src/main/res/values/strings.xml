@@ -44,6 +44,8 @@
     <string name="disabled">Off</string>
     <string name="open_last_crash_log">Open last crash log</string>
     <string name="about_the_app">About the app</string>
+    <string name="source_code">Source Code</string>
+    <string name="no_app_can_open_link">No app can open this link</string>
     <string name="third_party_licenses">Third-Party Licenses</string>
     <string name="write_to_developer">Write to developer</string>
     <string name="developer_email_details_title">Reporting an issue?</string>
