@@ -15,14 +15,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -57,6 +55,7 @@ import com.nihelametra.cursorchik.settings.SettingsRepository
 import com.nihelametra.cursorchik.settings.SettingsState
 import com.nihelametra.cursorchik.ui.components.AdaptiveSideLayout
 import com.nihelametra.cursorchik.ui.components.AppScaffold
+import com.nihelametra.cursorchik.ui.components.ButtonIconLabel
 import com.nihelametra.cursorchik.ui.components.CardPosition
 import com.nihelametra.cursorchik.ui.components.appSurfaceButtonColors
 import com.nihelametra.cursorchik.ui.components.getCardShape
@@ -152,9 +151,7 @@ internal fun HomeScreen() {
                             targetState = text,
                         )
                         { text ->
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
+                            ButtonIconLabel(text) {
                                 when (text) {
                                     stringResource(R.string.go_to_accessibility_settings) ->
                                         Icon(
@@ -174,11 +171,6 @@ internal fun HomeScreen() {
                                             contentDescription = null,
                                         )
                                 }
-                                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                Text(
-                                    text,
-                                    textAlign = TextAlign.Center,
-                                )
                             }
                         }
                     }
@@ -204,15 +196,12 @@ internal fun HomeScreen() {
                                 context.startActivity(intent)
                             }
                         ) {
-                            Icon(
-                                painter = painterResource(R.drawable.settings),
-                                contentDescription = null,
-                            )
-                            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                            Text(
-                                stringResource(R.string.settings),
-                                textAlign = TextAlign.Center,
-                            )
+                            ButtonIconLabel(stringResource(R.string.settings)) {
+                                Icon(
+                                    painter = painterResource(R.drawable.settings),
+                                    contentDescription = null,
+                                )
+                            }
                         }
                     }
 
@@ -233,15 +222,12 @@ internal fun HomeScreen() {
                             context.startActivity(intent)
                         }
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.round_school),
-                            contentDescription = null,
-                        )
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(
-                            stringResource(R.string.how_to_use),
-                            textAlign = TextAlign.Center,
-                        )
+                        ButtonIconLabel(stringResource(R.string.how_to_use)) {
+                            Icon(
+                                painter = painterResource(R.drawable.round_school),
+                                contentDescription = null,
+                            )
+                        }
                     }
 
                     FilledTonalButton(
@@ -260,15 +246,12 @@ internal fun HomeScreen() {
                             context.startActivity(intent)
                         }
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.info),
-                            contentDescription = null,
-                        )
-                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text(
-                            stringResource(R.string.about_the_app),
-                            textAlign = TextAlign.Center,
-                        )
+                        ButtonIconLabel(stringResource(R.string.about_the_app)) {
+                            Icon(
+                                painter = painterResource(R.drawable.info),
+                                contentDescription = null,
+                            )
+                        }
                     }
                     Spacer(Modifier.height(heightFraction(0.01f)))
                 }

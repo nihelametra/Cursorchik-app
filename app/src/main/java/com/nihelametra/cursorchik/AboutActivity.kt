@@ -8,13 +8,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -24,7 +22,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -43,11 +40,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nihelametra.cursorchik.platform.openDeveloperEmailDraft
 import com.nihelametra.cursorchik.ui.components.AdaptiveSideLayout
 import com.nihelametra.cursorchik.ui.components.AppScaffold
+import com.nihelametra.cursorchik.ui.components.ButtonIconLabel
 import com.nihelametra.cursorchik.ui.components.CardPosition
 import com.nihelametra.cursorchik.ui.components.appSurfaceButtonColors
 import com.nihelametra.cursorchik.ui.components.appTextButtonColors
@@ -203,17 +200,10 @@ class AboutActivity : ComponentActivity() {
                                     showPrivacyDialog = true
                                 }
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ButtonIconLabel(stringResource(R.string.privacy_security)) {
                                     Icon(
                                         painter = painterResource(R.drawable.privacy_tip),
                                         contentDescription = null,
-                                    )
-                                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                    Text(
-                                        stringResource(R.string.privacy_security),
-                                        textAlign = TextAlign.Center,
                                     )
                                 }
                             }
@@ -229,17 +219,10 @@ class AboutActivity : ComponentActivity() {
                                 shape = getCardShape(CardPosition.Middle),
                                 onClick = { showDeveloperEmailDialog = true }
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ButtonIconLabel(stringResource(R.string.write_to_developer)) {
                                     Icon(
                                         painter = painterResource(R.drawable.mail),
                                         contentDescription = null,
-                                    )
-                                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                    Text(
-                                        stringResource(R.string.write_to_developer),
-                                        textAlign = TextAlign.Center,
                                     )
                                 }
                             }
@@ -256,17 +239,10 @@ class AboutActivity : ComponentActivity() {
                                     startActivity(Intent(context, TranslationActivity::class.java))
                                 }
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ButtonIconLabel(stringResource(R.string.help_translate)) {
                                     Icon(
                                         imageVector = Icons.Rounded.Translate,
                                         contentDescription = null,
-                                    )
-                                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                    Text(
-                                        stringResource(R.string.help_translate),
-                                        textAlign = TextAlign.Center,
                                     )
                                 }
                             }
@@ -288,17 +264,10 @@ class AboutActivity : ComponentActivity() {
                                     )
                                 }
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
+                                ButtonIconLabel(stringResource(R.string.third_party_licenses)) {
                                     Icon(
                                         painter = painterResource(R.drawable.rounded_license_24),
                                         contentDescription = null,
-                                    )
-                                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                    Text(
-                                        stringResource(R.string.third_party_licenses),
-                                        textAlign = TextAlign.Center,
                                     )
                                 }
                             }
