@@ -278,6 +278,7 @@ private fun SettingsBottomNavigationBar(
             SettingsNavigationTab(
                 item = item,
                 selected = selectedIndex == index,
+                selectedContentColor = containerColor,
                 onClick = { onTabSelected(index) },
                 modifier = Modifier
                     .weight(1f)
@@ -350,6 +351,7 @@ private fun SettingsNavigationRail(
                     SettingsNavigationTab(
                         item = item,
                         selected = selectedIndex == index,
+                        selectedContentColor = containerColor,
                         onClick = { onTabSelected(index) },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -364,7 +366,7 @@ private fun SettingsNavigationRail(
 
 @Composable
 private fun Modifier.settingsTabHighlight(selectedBounds: Rect?): Modifier {
-    val highlightColor = NavigationBarItemDefaults.colors().selectedIndicatorColor
+    val highlightColor = MaterialTheme.colorScheme.onSecondaryContainer
     val highlightBounds = selectedBounds?.let { bounds ->
         animateRectAsState(
             targetValue = bounds,
@@ -399,12 +401,13 @@ private fun Modifier.settingsTabHighlight(selectedBounds: Rect?): Modifier {
 private fun SettingsNavigationTab(
     item: NavItem,
     selected: Boolean,
+    selectedContentColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = NavigationBarItemDefaults.colors()
     val contentColor by animateColorAsState(
-        targetValue = if (selected) colors.selectedIconColor else colors.unselectedIconColor,
+        targetValue = if (selected) selectedContentColor else colors.unselectedIconColor,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "Settings tab content color",
     )

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -103,7 +104,10 @@ fun AdaptiveSideLayout(
                         state = rememberTooltipState()
                     ) {
                         FilledTonalIconButton(
-                            colors = appTonalIconButtonColors(),
+                            colors = appTonalIconButtonColors().copy(
+                                containerColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                contentColor = settingsSurfaceColor(),
+                            ),
                             modifier = Modifier.size(48.dp).graphicsLayer {
                                 // Shrink on the old edge, change edges at zero scale, then grow.
                                 val scale = FastOutSlowInEasing.transform(abs(2f * magnetProgress.value - 1f))
