@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.w3c.dom.Element
 import javax.xml.parsers.DocumentBuilderFactory
 
@@ -16,8 +17,8 @@ android {
         applicationId = "com.nihelametra.cursorchik"
         minSdk = 30
         targetSdk = 37
-        versionCode = 45
-        versionName = "1.12.2"
+        versionCode = 46
+        versionName = "1.13.0"
         setProperty("archivesBaseName", applicationId + "_v" + versionName)
     }
 
@@ -38,14 +39,17 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
     buildFeatures {
         buildConfig = true
         compose = true
     }
 
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
 }
 
 @CacheableTask
@@ -59,9 +63,9 @@ abstract class GenerateTranslationCatalog : DefaultTask() {
 
     @TaskAction
     fun generate() {
-        val parser = DocumentBuilderFactory.newDefaultInstance().apply {
-            setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
-        }.newDocumentBuilder()
+        val factory = DocumentBuilderFactory.newInstance()
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+        val parser = factory.newDocumentBuilder()
         val names = resourceFiles.files.flatMap { file ->
             val resources = parser.parse(file).documentElement.childNodes
             (0 until resources.length)
@@ -88,6 +92,7 @@ abstract class GenerateTranslationCatalog : DefaultTask() {
 androidComponents.onVariants { variant ->
     val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
     val catalog = tasks.register<GenerateTranslationCatalog>("generate${variantName}TranslationCatalog") {
+        description = "Generates the translation catalog for the ${variant.name} variant."
         resourceFiles.from(fileTree("src/main/res/values") { include("*.xml") })
     }
     variant.sources.res?.addGeneratedSourceDirectory(catalog, GenerateTranslationCatalog::outputDirectory)
